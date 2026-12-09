@@ -12,34 +12,33 @@ import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 
-interface AppContainer {
+interface ContainerApp {
     val tokenManager: TokenManager
     val repositoriAccount: RepositoriAccount
     val repositoriHewan: RepositoriHewan
 }
 
-class ContainerTernak(context: Context) : AppContainer {
+class DefaultContainerApp(context: Context) : ContainerApp {
 
+    // Emulator: 10.0.2.2 = localhost laptop. Sesuaikan PORT dengan .env backend
     private val baseUrl = "http://10.0.2.2:3000/api/v1/"
 
-    private val json = Json {
-        ignoreUnknownKeys = true
-        coerceInputValues = true
+    override val tokenManager = TokenManager(context)
+
+    private val json = Json { ignoreUnknownKeys = true }
+
+    private val logging = HttpLoggingInterceptor().apply {
+        level = HttpLoggingInterceptor.Level.BODY
     }
 
-    override val tokenManager = TokenManager(context.applicationContext)
-
-    private val okHttp = OkHttpClient.Builder()
+    private val okHttpClient = OkHttpClient.Builder()
         .addInterceptor(AuthInterceptor(tokenManager))
-        .addInterceptor(HttpLoggingInterceptor().apply {
-            level = HttpLoggingInterceptor.Level.BODY
-            redactHeader("Authorization")
-        })
+        .addInterceptor(logging)
         .build()
 
     private val retrofit = Retrofit.Builder()
         .baseUrl(baseUrl)
-        .client(okHttp)
+        .client(okHttpClient)
         .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
         .build()
 
@@ -53,10 +52,10 @@ class ContainerTernak(context: Context) : AppContainer {
 }
 
 class AplikasiTernak : Application() {
-    lateinit var container: AppContainer
+    lateinit var container: ContainerApp
 
     override fun onCreate() {
         super.onCreate()
-        container = ContainerTernak(this)
+        container = DefaultContainerApp(this)
     }
 }
