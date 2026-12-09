@@ -1,0 +1,71 @@
+<resources>
+    <!-- Informasi Aplikasi -->
+    <string name="app_name">TernakKU</string>
+    <string name="app_description">Aplikasi Manajemen dan Katalog Hewan Ternak</string>
+
+    <!-- Autentikasi -->
+    <string name="login">Login</string>
+    <string name="register">Register</string>
+    <string name="logout">Logout</string>
+    <string name="username">Username</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="confirm_password">Konfirmasi Password</string>
+    <string name="login_title">Selamat Datang Kembali!</string>
+    <string name="register_title">Buat Akun Dulu Ah</string>
+    <string name="login_description">Silakan login buat ngelanjutin</string>
+    <string name="register_description">Daftarin akun buat mulai pake TernakKU</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard">Dashboard</string>
+    <string name="welcome">Selamat Datang di TernakKU!</string>
+    <string name="menu_hewan">Data Hewan</string>
+    <string name="entry_hewan">Entry Hewan</string>
+    <string name="menu_tambah_hewan">Tambah Hewan</string>
+    <string name="menu_profile">Profil</string>
+
+    <!-- Data Hewan -->
+    <string name="data_hewan">Data Hewan</string>
+    <string name="detail_hewan">Detail Hewan</string>
+    <string name="tambah_hewan">Tambah Hewan</string>
+    <string name="edit_hewan">Edit Hewan</string>
+    <string name="hapus_hewan">Hapus Hewan</string>
+    <string name="nama_hewan">Nama Hewan</string>
+    <string name="jenis_hewan">Jenis Hewan</string>
+    <string name="tanggal_lahir">Tanggal Lahir</string>
+    <string name="harga_hewan">Harga Hewan</string>
+    <string name="status_hewan">Status Hewan</string>
+
+    <!-- Status Hewan -->
+    <string name="status_tersedia">Tersedia</string>
+    <string name="status_terjual">Terjual</string>
+
+    <!-- Form dan Tombol -->
+    <string name="simpan">Simpan</string>
+    <string name="ubah">Ubah</string>
+    <string name="batal">Batal</string>
+    <string name="iya">Iya</string>
+    <string name="kembali">Kembali</string>
+    <string name="pilih_tanggal">Pilih Tanggal</string>
+    <string name="pilih_status">Pilih Status</string>
+    <string name="cari_hewan">Cari hewan...</string>
+    <string name="loading">Tunggu ya...</string>
+    <string name="retry">Coba ulangi</string>
+
+    <!-- Pesan -->
+    <string name="data_berhasil_disimpan">Data berhasil disimpan</string>
+    <string name="data_berhasil_diubah">Data berhasil diubah</string>
+    <string name="data_berhasil_dihapus">Data berhasil dihapus</string>
+    <string name="data_kosong">Belum ada data hewan</string>
+    <string name="kesalahan">Terjadi kesalahan</string>
+    <string name="koneksi_gagal">Gagal terhubung ke server</string>
+    <string name="konfirmasi_hapus">Apakah kamu yakin ingin menghapus data ini?</string>
+
+    <!-- Validator -->
+    <string name="error_username_kosong">Username gaboleh kosong</string>
+    <string name="error_email_kosong">Email gaboleh kosong</string>
+    <string name="error_password_kosong">Password gaboleh kosong</string>
+    <string name="error_harga_invalid">Harga harus lebih dari 0</string>
+    <string name="tanya">Yakin mau ngehapus data ini?</string>
+    <string name="required_field">Tolong diisi ya!</string>
+</resources>
