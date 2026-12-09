@@ -12,7 +12,7 @@ interface AccountApiService {
     @POST("register")
     suspend fun postDaftar(
         @Body dataRegister: DataRegister
-    ): Response<Void>
+    ): Response<Unit>
 
     @POST("login")
     suspend fun postMasuk(
