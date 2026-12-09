@@ -24,16 +24,16 @@ interface HewanApiService {
     @POST("hewan")
     suspend fun postHewan(
         @Body hewanRequest: HewanRequest
-    ): Response<Void>
+    ): Response<HewanDetailResponse>
 
     @PUT("hewan/{id}")
     suspend fun editSatuHewan(
         @Path("id") id: Int,
         @Body hewanRequest: HewanRequest
-    ): Response<Void>
+    ): Response<HewanDetailResponse>
 
     @DELETE("hewan/{id}")
     suspend fun hapusSatuHewan(
         @Path("id") id: Int
-    ): Response<Void>
+    ): Response<Unit>
 }
